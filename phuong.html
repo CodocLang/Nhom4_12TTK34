@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trương Thảo Phương - 12 Toán 2 | Nhóm 4 - 12TTK34</title>
+    
+    <!-- Tải Google Fonts hỗ trợ tiếng Việt mượt mà, đồng bộ với giao diện nhóm -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tải Font Awesome cho hệ thống biểu tượng -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Cấu hình bảng màu xanh học thuật & phông chữ chuẩn của Nhóm 4 - 12TTK34 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            white: '#ffffff',    // Nền trắng tinh khôi
+                            bg: '#f8fafc',       // Nền xám nhạt dịu mắt
+                            navy: '#1e40af',     // Xanh dương học thuật đậm
+                            primary: '#2563eb',  // Xanh dương chủ đạo
+                            accent: '#0284c7',   // Điểm nhấn xanh ngọc / sky
+                            text: '#1e293b',     // Chữ xám đậm dễ đọc
+                            soft: '#eff6ff',     // Nền xanh nhạt cho thẻ nhấn
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(30, 41, 59, 0.08)',
+                        'card': '0 4px 20px -2px rgba(30, 64, 175, 0.07)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Hiệu ứng kính mờ cho thanh điều hướng */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Hiệu ứng nâng nhẹ thẻ khi di chuột */
+        .hover-lift {
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -12px rgba(30, 64, 175, 0.14);
+        }
+
+        /* Họa tiết chấm bi học thuật nhẹ nhàng ở phần đầu trang */
+        .hero-pattern {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-primary selection:text-white">
+
+    <!-- ==================== PHẦN 1: THANH ĐIỀU HƯỚNG (NAVBAR) ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-header border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                
+                <!-- Nút quay lại trang chủ nhóm Nhóm 4 - 12TTK34 (trỏ về index.html) -->
+                <a href="index.html" 
+                   class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-soft hover:bg-blue-100 text-brand-navy border border-blue-200/80 text-xs sm:text-sm font-semibold transition-all shadow-sm group">
+                    <i class="fa-solid fa-arrow-left text-brand-primary group-hover:-translate-x-0.5 transition-transform"></i>
+                    <span>← Quay lại Nhóm 4 - 12TTK34</span>
+                </a>
+
+                <!-- Liên kết điều hướng nhanh trên máy tính -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#gioi-thieu" class="hover:text-brand-primary transition-colors">Giới thiệu</a>
+                    <a href="#so-thich" class="hover:text-brand-primary transition-colors">Sở thích</a>
+                    <a href="#thu-vien-anh" class="hover:text-brand-primary transition-colors">Thư viện ảnh</a>
+                    <a href="#gui-loi-nhan" class="px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-navy text-white font-semibold transition-colors shadow-sm">
+                        Gửi lời nhắn
+                    </a>
+                </nav>
+
+                <!-- Nút mở menu trên điện thoại / máy tính bảng -->
+                <button id="mobileMenuBtn" aria-label="Mở menu điều hướng"
+                        class="md:hidden p-2.5 rounded-xl bg-white border border-slate-200 text-brand-text hover:text-brand-primary transition-colors">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu thả xuống cho thiết bị di động -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#gioi-thieu" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-soft hover:text-brand-primary">
+                <i class="fa-regular fa-id-card w-5 text-brand-primary"></i> Giới thiệu
+            </a>
+            <a href="#so-thich" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-soft hover:text-brand-primary">
+                <i class="fa-regular fa-heart w-5 text-brand-primary"></i> Sở thích
+            </a>
+            <a href="#thu-vien-anh" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-soft hover:text-brand-primary">
+                <i class="fa-regular fa-images w-5 text-brand-primary"></i> Thư viện ảnh
+            </a>
+            <a href="#gui-loi-nhan" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-center bg-brand-primary text-white mt-2">
+                Gửi lời nhắn cho Thảo Phương
+            </a>
+        </div>
+    </header>
+    <!-- ==================== KẾT THÚC PHẦN 1: THANH ĐIỀU HƯỚNG ==================== -->
+
+
+    <!-- ==================== PHẦN 2: TRANG ĐẦU TIÊN - GIỚI THIỆU CÁ NHÂN (HERO) ==================== -->
+    <section id="gioi-thieu" class="relative pt-24 pb-16 sm:pt-32 sm:pb-24 hero-pattern overflow-hidden">
+        <!-- Vệt sáng xanh trang trí nhẹ nhàng -->
+        <div class="absolute top-16 right-0 w-72 h-72 bg-brand-accent/10 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-brand-primary/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2rem] border border-slate-200/80 shadow-soft p-6 sm:p-10 lg:p-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    
+                    <!-- CỘT TRÁI: ẢNH ĐẠI DIỆN TRÒN & NÚT KÊU GỌI HÀNH ĐỘNG (CTA) -->
+                    <div class="lg:col-span-4 flex flex-col items-center text-center">
+                        <!-- Huy hiệu Thành viên Nhóm 4 -->
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-soft border border-blue-200 text-brand-navy text-xs font-bold mb-6">
+                            <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
+                            <span>Thành viên Nhóm 4 • 12TTK34</span>
+                        </div>
+
+                        <!-- 
+                            ===================================================================
+                            HƯỚNG DẪN THAY ẢNH ĐẠI DIỆN CÁ NHÂN (RẤT DỄ):
+                            1. Chuẩn bị ảnh của bạn, đổi tên thành: avatar.jpg
+                            2. Đặt tệp avatar.jpg vào cùng thư mục với tệp HTML này.
+                            3. Trình duyệt sẽ tự động hiển thị ảnh avatar.jpg của bạn!
+                            (Nếu chưa có tệp avatar.jpg, hệ thống tự dùng ảnh minh họa bên dưới để không bị lỗi ảnh)
+                            ===================================================================
+                        -->
+                        <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-full p-2 bg-gradient-to-br from-brand-primary via-brand-accent to-blue-200 shadow-card">
+                            <img src="avatar.jpg" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/500x500/eff6ff/1e40af?text=Thao+Phuong';"
+                                 alt="Ảnh đại diện Trương Thảo Phương - 12 Toán 2" 
+                                 class="w-full h-full object-cover rounded-full bg-white border-4 border-white">
+                        </div>
+
+                        <p class="text-xs text-slate-500 mt-4 font-medium">
+                            Học sinh lớp 12 Toán 2 • THPT Chuyên
+                        </p>
+
+                        <!-- Các nút kêu gọi hành động (CTA) nổi bật -->
+                        <div class="mt-6 flex flex-col sm:flex-row lg:flex-col gap-3 w-full max-w-xs">
+                            <a href="#gui-loi-nhan" 
+                               class="w-full py-3 px-5 rounded-xl bg-brand-primary hover:bg-brand-navy text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-paper-plane"></i>
+                                <span>Gửi lời nhắn cho Thảo Phương</span>
+                            </a>
+                            <a href="#so-thich" 
+                               class="w-full py-2.5 px-5 rounded-xl bg-brand-soft hover:bg-blue-100 text-brand-navy font-semibold text-sm border border-blue-200/80 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-compass"></i>
+                                <span>Khám phá góc nhỏ</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- CỘT PHẢI: 6 DÒNG THÔNG TIN CÁ NHÂN CHI TIẾT (MỖI "/" XUỐNG DÒNG 1 LẦN) -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="border-b border-slate-100 pb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Trang hồ sơ cá nhân</span>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1">
+                                Xin chào! Mình là Trương Thảo Phương 👋
+                            </h1>
+                            <p class="text-sm text-slate-600 mt-1.5">
+                                Chào mừng thầy cô và các bạn đã ghé thăm góc giới thiệu nhỏ của mình trong dự án Tin học 12.
+                            </p>
+                        </div>
+
+                        <!-- Danh sách 6 mục thông tin chuẩn xác từng chữ, tách dòng riêng biệt -->
+                        <div class="space-y-3 text-sm sm:text-base">
+                            
+                            <!-- Dòng 1: Tên đầy đủ -->
+                            <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-brand-bg border border-slate-100 hover:border-blue-200 transition-colors">
+                                <div class="w-9 h-9 rounded-xl bg-blue-100 text-brand-primary flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-brand-navy">Tên đầy đủ:</span>
+                                    <span class="font-semibold text-brand-text">Trương Thảo Phương</span>
+                                </div>
+                            </div>
+
+                            <!-- Dòng 2: Lớp -->
+                            <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-brand-bg border border-slate-100 hover:border-blue-200 transition-colors">
+                                <div class="w-9 h-9 rounded-xl bg-sky-100 text-brand-accent flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-brand-navy">Lớp:</span>
+                                    <span class="font-semibold text-brand-text">12 Toán 2</span>
+                                </div>
+                            </div>
+
+                            <!-- Dòng 3: Biệt danh -->
+                            <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-brand-bg border border-slate-100 hover:border-blue-200 transition-colors">
+                                <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-sparkles"></i>
+                                </div>
+                                <div class="leading-relaxed">
+                                    <span class="font-bold text-brand-navy">Biệt danh:</span>
+                                    <span class="font-medium text-brand-text">
+                                        Nut Cocomilk Thompson Fitzgerald Schneider Williams Franderick William Smith
+                                    </span>
+                                    <span class="block text-slate-500 text-xs sm:text-sm italic mt-1">
+                                        (trong đó: <strong class="text-slate-700 font-semibold">Nut</strong> là tên; <strong class="text-slate-700 font-semibold">Cocomilk</strong> là tên đệm; <strong class="text-slate-700 font-semibold">Thompson Fitzgerald Schneider Williams Franderick William Smith</strong> là họ)
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Dòng 4: Sở thích -->
+                            <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-brand-bg border border-slate-100 hover:border-blue-200 transition-colors">
+                                <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-heart"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-brand-navy">Sở thích:</span>
+                                    <span class="text-brand-text">vẽ tranh, nghe nhạc, ăn uống, du lịch với gia đình</span>
+                                </div>
+                            </div>
+
+                            <!-- Dòng 5: Thành tích -->
+                            <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-brand-bg border border-slate-100 hover:border-blue-200 transition-colors">
+                                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <div class="leading-relaxed">
+                                    <span class="font-bold text-brand-navy">Thành tích:</span>
+                                    <span class="text-brand-text">không có thành tích gì đáng kể nhưng Thảo Phương vẫn rất tự tin với những gì mình đang có</span>
+                                </div>
+                            </div>
+
+                            <!-- Dòng 6: Châm ngôn sống -->
+                            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-gradient-to-r from-brand-soft to-sky-50 border border-blue-200/80">
+                                <div class="w-9 h-9 rounded-xl bg-brand-primary text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                                    <i class="fa-solid fa-quote-left"></i>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-brand-navy">Châm ngôn sống:</span>
+                                    <span class="font-bold text-brand-primary text-base sm:text-lg">“có tự do là có tất cả”</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== KẾT THÚC PHẦN 2: GIỚI THIỆU CÁ NHÂN ==================== -->
+
+
+    <!-- ==================== PHẦN 3: SỞ THÍCH & PHONG CÁCH SỐNG ==================== -->
+    <section id="so-thich" class="py-16 sm:py-24 bg-white border-y border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Điều làm nên Thảo Phương</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-2">Góc Sở Thích & Niềm Vui</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3">
+                    Bốn hoạt động yêu thích giúp mình luôn giữ được sự tự tin, tinh thần tự do và năng lượng tích cực mỗi ngày.
+                </p>
+            </div>
+
+            <!-- Lưới 4 thẻ sở thích -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Thẻ 1: Vẽ tranh -->
+                <div class="hover-lift p-6 rounded-3xl bg-brand-bg border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-blue-100 text-brand-primary flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-navy mb-2">Vẽ tranh</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Thả hồn vào màu sắc và đường nét để lưu giữ những ý tưởng tự do, giúp thư giãn sau những tiết học Toán căng thẳng.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-200/60 text-xs font-semibold text-brand-primary">
+                        #SángTạo #HộiHọa
+                    </div>
+                </div>
+
+                <!-- Thẻ 2: Nghe nhạc -->
+                <div class="hover-lift p-6 rounded-3xl bg-brand-bg border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-brand-accent flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-headphones-simple"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-navy mb-2">Nghe nhạc</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Lắng nghe những giai điệu nhẹ nhàng để cân bằng cảm xúc, tiếp thêm cảm hứng mỗi khi ôn bài hoặc làm dự án nhóm.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-200/60 text-xs font-semibold text-brand-accent">
+                        #GiaiĐiệu #ThưGiãn
+                    </div>
+                </div>
+
+                <!-- Thẻ 3: Ăn uống -->
+                <div class="hover-lift p-6 rounded-3xl bg-brand-bg border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-navy mb-2">Ăn uống</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Khám phá những món ngon hấp dẫn và cùng hội bạn thân lớp 12 Toán 2 tụ tập trò chuyện sau giờ tan trường.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-200/60 text-xs font-semibold text-amber-600">
+                        #ẨmThực #VuiVẻ
+                    </div>
+                </div>
+
+                <!-- Thẻ 4: Du lịch cùng gia đình -->
+                <div class="hover-lift p-6 rounded-3xl bg-brand-bg border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-5">
+                            <i class="fa-solid fa-plane-departure"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-navy mb-2">Du lịch cùng gia đình</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Những chuyến đi khám phá vùng đất mới bên người thân yêu, tận hưởng sự tự do và lưu giữ kỷ niệm đáng nhớ.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-200/60 text-xs font-semibold text-emerald-600">
+                        #GiaĐình #TựDoKhámPhá
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ==================== KẾT THÚC PHẦN 3: SỞ THÍCH ==================== -->
+
+
+    <!-- ==================== PHẦN 4: THƯ VIỆN ẢNH TƯƠNG TÁC (CÓ LỌC & LIGHTBOX) ==================== -->
+    <section id="thu-vien-anh" class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Khoảnh khắc & Đam mê</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-2">Thư Viện Kỷ Niệm</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2">
+                        Chọn chủ đề bên dưới để lọc nhanh hoặc nhấp vào ảnh để xem kích thước lớn.
+                    </p>
+                </div>
+
+                <!-- Bộ lọc danh mục ảnh -->
+                <div class="flex flex-wrap gap-2" id="galleryFilters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-brand-primary text-white shadow-sm transition-all">
+                        Tất cả
+                    </button>
+                    <button data-filter="art" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-primary transition-all">
+                        Vẽ tranh & Âm nhạc
+                    </button>
+                    <button data-filter="school" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-primary transition-all">
+                        12 Toán 2
+                    </button>
+                    <button data-filter="travel" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-primary transition-all">
+                        Ẩm thực & Du lịch
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lưới 4 khung hình (Sử dụng ảnh minh họa SVG tích hợp sẵn, hiển thị chuẩn cả khi offline lẫn online) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="galleryGrid">
+                
+                <!-- Mục 1: Vẽ tranh & Âm nhạc -->
+                <div data-category="art"
+                     onclick="openImageModal('art', 'Góc vẽ tranh & sáng tạo màu sắc', 'Những buổi chiều tự do pha màu, nghe nhạc và phác họa những điều mình yêu thích.')"
+                     class="gallery-item group relative rounded-3xl overflow-hidden bg-white border border-slate-200 aspect-[4/5] cursor-pointer shadow-card hover-lift">
+                    <!-- Minh họa vector sắc nét, không bao giờ lỗi link -->
+                    <div class="w-full h-full bg-gradient-to-br from-blue-100 via-sky-50 to-indigo-100 flex flex-col items-center justify-center p-6">
+                        <div class="w-24 h-24 rounded-3xl bg-white/90 shadow-sm flex items-center justify-center text-brand-primary text-4xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <span class="text-xs font-bold text-brand-navy/70 tracking-wide">ART & MUSIC</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-transparent p-5 flex flex-col justify-end text-white">
+                        <span class="text-[11px] font-semibold text-sky-300 uppercase tracking-wider">Vẽ tranh & Âm nhạc</span>
+                        <h3 class="font-bold text-base mt-0.5">Góc vẽ màu nước thư giãn</h3>
+                    </div>
+                </div>
+
+                <!-- Mục 2: Kỷ niệm lớp 12 Toán 2 -->
+                <div data-category="school"
+                     onclick="openImageModal('school', 'Kỷ niệm học tập cùng 12 Toán 2 & Nhóm 4', 'Những giờ thảo luận bài tập và cùng nhau hoàn thiện trang web môn Tin học 12.')"
+                     class="gallery-item group relative rounded-3xl overflow-hidden bg-white border border-slate-200 aspect-[4/5] cursor-pointer shadow-card hover-lift">
+                    <div class="w-full h-full bg-gradient-to-br from-sky-100 via-blue-50 to-cyan-100 flex flex-col items-center justify-center p-6">
+                        <div class="w-24 h-24 rounded-3xl bg-white/90 shadow-sm flex items-center justify-center text-brand-accent text-4xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <span class="text-xs font-bold text-brand-navy/70 tracking-wide">12 TOÁN 2 • NHÓM 4</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-transparent p-5 flex flex-col justify-end text-white">
+                        <span class="text-[11px] font-semibold text-sky-300 uppercase tracking-wider">Học đường</span>
+                        <h3 class="font-bold text-base mt-0.5">Dự án Tin học 12TTK34</h3>
+                    </div>
+                </div>
+
+                <!-- Mục 3: Ẩm thực -->
+                <div data-category="travel"
+                     onclick="openImageModal('food', 'Thế giới ẩm thực & những món ngon', 'Niềm vui đơn giản là được thưởng thức thật nhiều món ngon cùng gia đình và bạn bè.')"
+                     class="gallery-item group relative rounded-3xl overflow-hidden bg-white border border-slate-200 aspect-[4/5] cursor-pointer shadow-card hover-lift">
+                    <div class="w-full h-full bg-gradient-to-br from-amber-100 via-orange-50 to-yellow-100 flex flex-col items-center justify-center p-6">
+                        <div class="w-24 h-24 rounded-3xl bg-white/90 shadow-sm flex items-center justify-center text-amber-500 text-4xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bowl-food"></i>
+                        </div>
+                        <span class="text-xs font-bold text-amber-900/70 tracking-wide">FOOD TOUR</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-transparent p-5 flex flex-col justify-end text-white">
+                        <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wider">Ẩm thực</span>
+                        <h3 class="font-bold text-base mt-0.5">Khám phá món ngon cuối tuần</h3>
+                    </div>
+                </div>
+
+                <!-- Mục 4: Du lịch cùng gia đình -->
+                <div data-category="travel"
+                     onclick="openImageModal('travel', 'Những chuyến đi tự do cùng gia đình', 'Có tự do là có tất cả — mỗi chuyến đi bên gia đình là một trang kỷ niệm đáng nhớ.')"
+                     class="gallery-item group relative rounded-3xl overflow-hidden bg-white border border-slate-200 aspect-[4/5] cursor-pointer shadow-card hover-lift">
+                    <div class="w-full h-full bg-gradient-to-br from-emerald-100 via-teal-50 to-sky-100 flex flex-col items-center justify-center p-6">
+                        <div class="w-24 h-24 rounded-3xl bg-white/90 shadow-sm flex items-center justify-center text-emerald-600 text-4xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-mountain-sun"></i>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-900/70 tracking-wide">FAMILY TRIP</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/10 to-transparent p-5 flex flex-col justify-end text-white">
+                        <span class="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider">Du lịch gia đình</span>
+                        <h3 class="font-bold text-base mt-0.5">Hành trình tự do khám phá</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ==================== KẾT THÚC PHẦN 4: THƯ VIỆN ẢNH ==================== -->
+
+
+    <!-- ==================== PHẦN 5: SỔ LƯU BÚT & GỬI LỜI NHẮN ==================== -->
+    <section id="gui-loi-nhan" class="py-16 sm:py-24 bg-white border-t border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                
+                <!-- Cột trái: Biểu mẫu gửi lời nhắn -->
+                <div class="lg:col-span-5">
+                    <div class="bg-brand-bg p-6 sm:p-8 rounded-3xl border border-slate-200/80">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary">Kết nối bạn bè</span>
+                        <h2 class="text-2xl font-extrabold text-brand-navy mt-1.5">Gửi lời nhắn cho Thảo Phương</h2>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                            Thầy cô, bạn bè lớp 12 Toán 2 và các thành viên Nhóm 4 ghé thăm trang web có thể để lại lời chúc hoặc lời nhắn ngay tại đây nhé!
+                        </p>
+
+                        <form id="guestbookForm" class="mt-6 space-y-4">
+                            <div>
+                                <label for="senderName" class="block text-xs font-bold text-brand-text mb-1.5">Tên của bạn *</label>
+                                <input type="text" id="senderName" required placeholder="Ví dụ: Thành viên Nhóm 4"
+                                       class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm text-brand-text focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 transition-all">
+                            </div>
+
+                            <div>
+                                <label for="senderTag" class="block text-xs font-bold text-brand-text mb-1.5">Chủ đề lời nhắn</label>
+                                <select id="senderTag"
+                                        class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm text-brand-text focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 transition-all">
+                                    <option value="Lời chúc học tập">Lời chúc học tập & thi cử</option>
+                                    <option value="Góp ý Web Tin học">Góp ý trang Web Tin học 12</option>
+                                    <option value="Rủ đi ăn uống / vẽ tranh">Rủ đi ăn uống / vẽ tranh</option>
+                                    <option value="Chào hỏi làm quen">Chào hỏi làm quen</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="senderMessage" class="block text-xs font-bold text-brand-text mb-1.5">Nội dung lời nhắn *</label>
+                                <textarea id="senderMessage" rows="3" required placeholder="Viết vài dòng dễ thương gửi tới Nut Cocomilk..."
+                                          class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm text-brand-text focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 transition-all resize-none"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full py-3.5 px-6 rounded-xl bg-brand-primary hover:bg-brand-navy text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Đăng lời nhắn lên bảng</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Bảng hiển thị lời nhắn tức thì -->
+                <div class="lg:col-span-7 flex flex-col">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-brand-navy flex items-center gap-2">
+                            <i class="fa-regular fa-comments text-brand-accent"></i>
+                            <span>Bảng Lời Nhắn Gần Đây</span>
+                        </h3>
+                        <span id="messageCount" class="px-3 py-1 rounded-full bg-brand-soft text-brand-primary text-xs font-bold">
+                            3 lời nhắn
+                        </span>
+                    </div>
+
+                    <!-- Danh sách thẻ lời nhắn -->
+                    <div id="messagesList" class="space-y-4 flex-1"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- ==================== KẾT THÚC PHẦN 5: SỔ LƯU BÚT ==================== -->
+
+
+    <!-- ==================== PHẦN 6: CHÂN TRANG (FOOTER) ==================== -->
+    <footer class="bg-brand-bg border-t border-slate-200 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="text-sm font-bold text-brand-navy">Trương Thảo Phương — Lớp 12 Toán 2</p>
+                <p class="text-xs text-slate-500 mt-0.5">Sản phẩm thực hành Tin học 12 • Thuộc dự án Nhóm 4 - 12TTK34</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#gioi-thieu" class="text-xs font-semibold text-slate-600 hover:text-brand-primary transition-colors">
+                    Lên đầu trang ↑
+                </a>
+                <a href="index.html" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-brand-navy hover:border-brand-primary transition-colors">
+                    Trang chủ Nhóm 4
+                </a>
+            </div>
+        </div>
+    </footer>
+    <!-- ==================== KẾT THÚC PHẦN 6: CHÂN TRANG ==================== -->
+
+
+    <!-- ==================== MODAL XEM CHI TIẾT KỶ NIỆM (LIGHTBOX) ==================== -->
+    <div id="imageModal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm p-4 flex items-center justify-center" onclick="closeImageModal()">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl transform transition-all" onclick="event.stopPropagation()">
+            <div id="modalBanner" class="relative h-56 bg-gradient-to-br from-brand-primary to-brand-accent flex flex-col items-center justify-center text-white p-6">
+                <i id="modalIcon" class="fa-solid fa-palette text-5xl mb-3"></i>
+                <button onclick="closeImageModal()" aria-label="Đóng cửa sổ"
+                        class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-md transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <h3 id="modalTitle" class="text-lg font-bold text-brand-navy"></h3>
+                <p id="modalDesc" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== THÔNG BÁO NHANH (TOAST) ==================== -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-brand-navy text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+        <i class="fa-solid fa-circle-check text-sky-300 text-base"></i>
+        <span id="toastText">Đã gửi lời nhắn thành công!</span>
+    </div>
+
+
+    <!-- ==================== MÃ JAVASCRIPT XỬ LÝ TƯƠNG TÁC ==================== -->
+    <script>
+        // 1. Bật/tắt menu trên điện thoại
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Bộ lọc danh mục Thư viện ảnh
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Cập nhật trạng thái nút đang chọn
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-primary', 'text-white', 'font-bold');
+                    b.classList.add('bg-white', 'text-slate-600', 'font-semibold', 'border', 'border-slate-200');
+                });
+                btn.classList.remove('bg-white', 'text-slate-600', 'font-semibold', 'border', 'border-slate-200');
+                btn.classList.add('bg-brand-primary', 'text-white', 'font-bold');
+
+                const filter = btn.getAttribute('data-filter');
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 3. Xử lý Modal phóng to trong Thư viện kỷ niệm
+        const imageModal = document.getElementById('imageModal');
+        const modalBanner = document.getElementById('modalBanner');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+
+        const modalStyles = {
+            art: { bg: 'from-blue-600 to-indigo-600', icon: 'fa-solid fa-palette' },
+            school: { bg: 'from-sky-600 to-blue-700', icon: 'fa-solid fa-laptop-code' },
+            food: { bg: 'from-amber-500 to-orange-600', icon: 'fa-solid fa-bowl-food' },
+            travel: { bg: 'from-emerald-500 to-teal-600', icon: 'fa-solid fa-mountain-sun' }
+        };
+
+        function openImageModal(type, title, desc) {
+            const style = modalStyles[type] || modalStyles.art;
+            modalBanner.className = `relative h-56 bg-gradient-to-br ${style.bg} flex flex-col items-center justify-center text-white p-6`;
+            modalIcon.className = `${style.icon} text-5xl mb-2`;
+            modalTitle.textContent = title;
+            modalDesc.textContent = desc;
+            imageModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            imageModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !imageModal.classList.contains('hidden')) {
+                closeImageModal();
+            }
+        });
+
+        // 4. Thông báo Toast thân thiện
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 5. Sổ lưu bút / Gửi lời nhắn tương tác
+        const STORAGE_KEY = 'thao_phuong_guestbook_v2';
+        
+        const defaultMessages = [
+            {
+                name: 'Thành viên Nhóm 4 - 12TTK34',
+                tag: 'Góp ý Web Tin học',
+                message: 'Trang cá nhân của Thảo Phương nhìn gọn gàng, màu xanh dịu mắt và đồng bộ với web nhóm lắm luôn!',
+                time: 'Hôm nay'
+            },
+            {
+                name: 'Bạn cùng bàn 12 Toán 2',
+                tag: 'Lời chúc học tập',
+                message: 'Chúc Nut Cocomilk luôn giữ vững tinh thần tự tin và đạt kết quả thật tốt trong kỳ thi sắp tới nhé!',
+                time: 'Hôm qua'
+            },
+            {
+                name: 'Hội bạn thân thích ăn uống',
+                tag: 'Rủ đi ăn uống / vẽ tranh',
+                message: 'Cuối tuần xong bài tập Tin học nhớ đi ăn vặt và vẽ tranh thư giãn nha Phương ơi!',
+                time: '2 ngày trước'
+            }
+        ];
+
+        function getMessages() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                return saved ? JSON.parse(saved) : defaultMessages;
+            } catch (e) {
+                return defaultMessages;
+            }
+        }
+
+        function saveMessages(list) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function renderMessages() {
+            const list = getMessages();
+            const container = document.getElementById('messagesList');
+            const countBadge = document.getElementById('messageCount');
+            
+            countBadge.textContent = `${list.length} lời nhắn`;
+            container.innerHTML = list.map(item => `
+                <div class="p-5 rounded-2xl bg-brand-bg border border-slate-200/80 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-brand-primary text-white font-bold text-xs flex items-center justify-center">
+                                ${escapeHTML(item.name.charAt(0).toUpperCase())}
+                            </div>
+                            <span class="font-bold text-sm text-brand-navy">${escapeHTML(item.name)}</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-brand-accent">
+                            ${escapeHTML(item.tag)}
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed pl-10">
+                        ${escapeHTML(item.message)}
+                    </p>
+                    <p class="text-[11px] text-slate-400 text-right mt-2">${escapeHTML(item.time)}</p>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('guestbookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('senderName');
+            const tagInput = document.getElementById('senderTag');
+            const msgInput = document.getElementById('senderMessage');
+
+            const name = nameInput.value.trim();
+            const tag = tagInput.value;
+            const message = msgInput.value.trim();
+
+            if (!name || !message) return;
+
+            const currentList = getMessages();
+            currentList.unshift({
+                name: name,
+                tag: tag,
+                message: message,
+                time: 'Vừa xong'
+            });
+
+            saveMessages(currentList);
+            renderMessages();
+
+            nameInput.value = '';
+            msgInput.value = '';
+            showToast('Cảm ơn bạn đã gửi lời nhắn cho Thảo Phương!');
+        });
+
+        window.addEventListener('DOMContentLoaded', renderMessages);
+    </script>
+</body>
+</html>
