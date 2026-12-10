@@ -31,49 +31,40 @@
         }
 
         /* Khung điều hướng trên cùng theo mẫu hình */
-        header {
-            background: #090d16;
-            border-bottom: 1px solid #162032;
-            color: #ffffff;
-            padding: 1.15rem 2.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+       header {
+    background: #0b1220;
+    border-bottom: 1px solid #162032;
+    color: #ffffff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
-        header h1 {
-            font-size: 1.85rem;
-            font-weight: 700;
-            font-family: Georgia, 'Times New Roman', serif;
-            color: #ffffff;
-            letter-spacing: 0.3px;
-            text-shadow: 0 0 6px #ffffff, 0 0 14px #00e5ff, 0 0 26px #00e5ff;
-        }
+header h1 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 6px #ffffff, 0 0 14px #00e5ff, 0 0 24px #00e5ff;
+}
 
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 24px;
+    font-size: 0.98rem;
+    font-weight: 500;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
 
-        nav a {
-            color: #e2e8f0;
-            text-decoration: none;
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: 1.15rem;
-            font-weight: 400;
-            transition: color 0.3s ease, text-shadow 0.3s ease;
-        }
-
-        nav a:hover,
-        nav a.active {
-            color: #ffffff;
-            text-shadow: 0 0 8px #ffffff, 0 0 18px #00e5ff;
-        }
-
+nav a:hover,
+nav a.active {
+    color: #ffffff;
+    text-shadow: 0 0 8px #ffffff, 0 0 18px #00e5ff;
+}
         .container {
             width: 100%;
             max-width: 900px;
