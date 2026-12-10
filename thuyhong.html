@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ĐIỀN TÊN THÀNH VIÊN VÀO TIÊU ĐỀ TAB TẠI ĐÂY -->
+    <title>Profile Thành Viên - [Phạm Thị Thuý Hồng]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Ẩn chuột mặc định trên màn hình có chuột để hiện con cáo cam phát sáng cute */
+        @media (pointer: fine) {
+            body, a, button, .btn-neon, .btn-back {
+                cursor: none;
+            }
+        }
+
+        body {
+            background-color: #090d16;
+            color: #f8fafc;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Khung điều hướng trên cùng theo mẫu hình */
+        header {
+            background: #090d16;
+            border-bottom: 1px solid #162032;
+            color: #ffffff;
+            padding: 1.15rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+            text-shadow: 0 0 6px #ffffff, 0 0 14px #00e5ff, 0 0 26px #00e5ff;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.15rem;
+            font-weight: 400;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #ffffff;
+            text-shadow: 0 0 8px #ffffff, 0 0 18px #00e5ff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 2.5rem auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        /* Thanh nút quay lại */
+        .top-actions {
+            margin-bottom: 20px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background-color: rgba(17, 24, 39, 0.9);
+            color: #ffffff;
+            border: 1.5px solid #00e5ff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+            transition: all 0.25s ease;
+        }
+
+        .btn-back:hover {
+            background-color: #00e5ff;
+            color: #090d16;
+            box-shadow: 0 0 22px #00e5ff;
+            transform: translateX(-3px);
+        }
+
+        /* Thẻ Profile chính */
+        .profile-card {
+            background: #111827;
+            border: 1px solid #1e293b;
+            border-radius: 18px;
+            padding: 36px 30px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.65), 0 0 20px rgba(0, 229, 255, 0.12);
+        }
+
+        .profile-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 28px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2.5px solid #00e5ff;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.55);
+            background: #1e293b;
+            flex-shrink: 0;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 0 5px #ffffff, 0 0 14px #00e5ff, 0 0 28px #00e5ff;
+            margin-bottom: 6px;
+        }
+
+        .profile-role {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #f8fafc;
+            text-shadow: 0 0 3px #ffffff, 0 0 10px #e879f9, 0 0 20px #d946ef;
+        }
+
+        /* Khối châm ngôn */
+        .motto-box {
+            margin: 24px 0;
+            padding: 18px 22px;
+            background: rgba(15, 23, 42, 0.85);
+            border-left: 4px solid #c084fc;
+            border-radius: 10px;
+        }
+
+        .section-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #00e5ff;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+        }
+
+        .motto-text {
+            font-size: 1.08rem;
+            font-style: italic;
+            color: #f8fafc;
+            text-shadow: 0 0 4px rgba(216, 180, 254, 0.65);
+        }
+
+        /* Khối sở thích cá nhân */
+        .hobbies-box {
+            padding: 20px 22px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+        }
+
+        .hobbies-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .hobby-tag {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            color: #ffffff;
+            font-size: 0.95rem;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.18);
+        }
+
+        .hobby-note {
+            margin-top: 14px;
+            color: #cbd5e1;
+            font-size: 0.98rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #0f172a;
+            border-top: 1px solid #1e293b;
+            color: #94a3b8;
+            margin-top: auto;
+        }
+
+        /* Con cáo màu cam phát sáng cute đi theo chuột */
+        #cute-fox-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 44px;
+            height: 44px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0 0 6px #ff9e2c) drop-shadow(0 0 14px #ff5e00) drop-shadow(0 0 24px rgba(255, 115, 0, 0.85));
+            transition: transform 0.05s linear;
+        }
+
+        @media (pointer: coarse) {
+            #cute-fox-cursor {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 1rem 1.2rem;
+            }
+            nav {
+                gap: 18px;
+            }
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- KHUNG ĐIỀU HƯỚNG TRÊN CÙNG -->
+    <header>
+        <h1>Website Nhóm 4</h1>
+        <nav>
+            <!-- ĐIỀN LINK TRANG CHỦ, THÀNH VIÊN, BÀI TẬP TẠI ĐÂY -->
+            <a href="index.html">Trang Chủ</a>
+            <a href="thanh_vien.html" class="active">Thành Viên</a>
+            <a href="bai_tap.html">Bài Tập</a>
+        </nav>
+    </header>
+    <main class="container">
+        <!-- NÚT QUAY LẠI -->
+        <div class="top-actions">
+            <!-- ĐIỀN LINK QUAY LẠI TRANG THÀNH VIÊN TẠI ĐÂY -->
+            <a href="thanh_vien.html" class="btn-back">← Quay lại danh sách thành viên</a>
+        </div>
+
+        <!-- THẺ PROFILE THÀNH VIÊN -->
+        <section class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <img src="thuyhong.jpg" alt="Ảnh đại diện">
+                </div>
+                <div>
+                    <h2 class="profile-name">Phạm Thị Thuý Hồng</h2>
+                    <!-- ĐIỀN VAI TRÒ / THÔNG TIN NGẮN TẠI ĐÂY -->
+                    <p class="profile-role">Vai trò: Thành viên</p>
+                </div>
+            </div>
+            <!-- CHÂM NGÔN -->
+            <div class="motto-box">
+                <div class="section-label">Châm ngôn sống</div>
+                <!-- ĐIỀN CHÂM NGÔN TẠI ĐÂY -->
+                <p class="motto-text">"..."</p>
+            </div>
+
+            <!-- SỞ THÍCH CÁ NHÂN -->
+            <div class="hobbies-box">
+                <div class="section-label">Sở thích cá nhân</div>
+                <ul class="hobbies-list">
+                    <li class="hobby-tag">ăn Jollibee và ngủ</li>
+                </ul>
+                <!-- ĐIỀN MÔ TẢ CHI TIẾT SỞ THÍCH TẠI ĐÂY -->
+                <p class="hobby-note">[ĐIỀN MÔ TẢ THÊM VỀ SỞ THÍCH CÁ NHÂN TẠI ĐÂY]</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <!-- ĐIỀN NỘI DUNG FOOTER TẠI ĐÂY -->
+        <p> PH.TH</p>
+    </footer>
+    <!-- CON CÁO MÀU CAM PHÁT SÁNG CUTE -->
+    <svg id="cute-fox-cursor" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tai trái & tai phải -->
+        <path d="M12 28L16 9L29 21Z" fill="#ff7b00" stroke="#ffb347" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M15 24L17.5 13L25.5 20.5Z" fill="#2b1608"/>
+        <path d="M52 28L48 9L35 21Z" fill="#ff7b00" stroke="#ffb347" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M49 24L46.5 13L38.5 20.5Z" fill="#2b1608"/>
+
+        <!-- Đầu cáo cute -->
+        <path d="M11 31C11 22 20 18 32 18C44 18 53 22 53 31C53 42 42 52 32 52C22 52 11 42 11 31Z" fill="#ff8c1a" stroke="#ffd27d" stroke-width="1.5"/>
+
+        <!-- Má trắng 2 bên -->
+        <path d="M13 35C18 35 24 38 32 45C24 49 16 44 13 35Z" fill="#fff3e0"/>
+        <path d="M51 35C46 35 40 38 32 45C40 49 48 44 51 35Z" fill="#fff3e0"/>
+
+        <!-- Mắt long lanh -->
+        <circle cx="23" cy="33" r="3.6" fill="#1a0d04"/>
+        <circle cx="21.9" cy="31.8" r="1.3" fill="#ffffff"/>
+        <circle cx="41" cy="33" r="3.6" fill="#1a0d04"/>
+        <circle cx="39.9" cy="31.8" r="1.3" fill="#ffffff"/>
+
+        <!-- Má hồng cute -->
+        <ellipse cx="18.5" cy="38.5" rx="3.2" ry="1.8" fill="#ff6b8b" opacity="0.75"/>
+        <ellipse cx="45.5" cy="38.5" rx="3.2" ry="1.8" fill="#ff6b8b" opacity="0.75"/>
+
+        <!-- Mũi & miệng cười -->
+        <ellipse cx="32" cy="39.5" rx="2.7" ry="1.9" fill="#2b1608"/>
+        <path d="M28.5 43C29.8 45 31.3 45 32 43.2C32.7 45 34.2 45 35.5 43" stroke="#2b1608" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+
+    <script>
+        const foxCursor = document.getElementById('cute-fox-cursor');
+        let targetX = window.innerWidth / 2;
+        let targetY = window.innerHeight / 2;
+        let currentX = targetX;
+        let currentY = targetY;
+        let tiltAngle = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            const dx = e.clientX - targetX;
+            targetX = e.clientX;
+            targetY = e.clientY;
+            tiltAngle = Math.max(-18, Math.min(18, dx * 0.8));
+        });
+
+        function animateFox() {
+            currentX += (targetX - currentX) * 0.28;
+            currentY += (targetY - currentY) * 0.28;
+            foxCursor.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%) rotate(${tiltAngle}deg)`;
+            requestAnimationFrame(animateFox);
+        }
+        animateFox();
+    </script>
+</body>
+</html>
