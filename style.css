@@ -286,17 +286,18 @@ table {
 th, td {
     padding: 16px 20px;
     border-bottom: 1px solid #ffffff;
-    text-shadow: 0 0 3px #ffffff, 0 0 10px #00e5ff, 0 0 20px #00e5ff;
+    color: #7df9f1;
+    text-shadow: 0 0 4px rgba(125, 249, 241, 0.65), 0 0 12px #00e5ff, 0 0 22px rgba(6, 182, 212, 0.75);
 }
 
 th {
     background-color: #0f172a;
-    color: #ffffff;
+    color: #a5f3fc;
     font-weight: 600;
     font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    text-shadow: 0 0 8px #00e5ff;
+    text-shadow: 0 0 6px rgba(165, 243, 252, 0.5), 0 0 14px #00e5ff;
 }
 
 tbody tr.table {
@@ -315,12 +316,12 @@ tbody tr.table:hover {
 }
 
 .status-doing {
-    color: #fbbf24;
+    color: #ffffff;
     text-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
 }
 
 .link-bai {
-    color: #38bdf8;
+    color: #ffffff;
     text-decoration: none;
     font-weight: 500;
     transition: text-shadow 0.2s;
