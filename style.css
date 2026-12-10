@@ -149,7 +149,7 @@ h2.neon-title {
     text-decoration: none;
     font-weight: 600;
     letter-spacing: 0.5px;
-    box-shadow: 0 0 12px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(0, 229, 255, 0.2);
+    box-shadow: 0 0 12px #00e5ff, inset 0 0 10px #00e5ff;
     transition: all 0.3s ease;
 }
 
@@ -170,7 +170,7 @@ h2.neon-title {
     box-sizing: border-box;
 }
 .container h2 {
-    text-shadow: 0 0 3px #ffffff, 0 0 10px #214aed, 0 0 20px #2e8abf;
+    text-shadow: 0 0 3px #ffffff, 0 0 10px #00e5ff, 0 0 20px #00e5ff;
               }
 .card {
     flex: 0 1 calc(33.333% - 20px);
