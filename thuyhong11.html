@@ -17,31 +17,29 @@
   <style>
     /* Bỏ thanh ngang xám, đưa nút nổi gọn ở góc trên bên trái */
 .top-actions {
-  position: fixed;
-  top: 14px;
-  left: 16px;
-  margin: 0;
-  padding: 0;
+  position: relative;
+  margin-bottom: 20px;
   background: transparent;
-  width: auto;
+  padding: 12px 16px;
+  pointer-events: none; /* Vùng trống bên trái không chặn chuột */
   z-index: 100;
 }
 
 .btn-back {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
   padding: 6px 14px;
-  background-color: #ececec;
+  background-color: #e5e5e5;
   color: black;
   text-decoration: none;
   font-size: 14px;
-  border-radius: 999px;
-  pointer-events: auto;
+  border-radius: 12px;
+  position: relative;
+  z-index: 101;
+  pointer-events: auto; /* Chỉ riêng nút này mới nhận click */
   transition: background-color 0.2s ease;
 }
-
 .btn-back:hover {
-  background-color: #dcdcdc;
+  background-color: #d4d4d4;
 }
     /* Thiết lập font mặc định và ẩn con trỏ chuột mặc định trên máy tính */
     * {
