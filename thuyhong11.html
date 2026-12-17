@@ -15,26 +15,33 @@
   />
 
   <style>
-     .top-actions {
-  margin-bottom: 20px;
-  background: transparent; /* Bỏ dải nền xám dài */
-  padding: 12px 16px;      /* Tạo khoảng hở nhẹ với mép màn hình */
-}
-.btn-back {
-  display: inline-block;   /* Ép khung chỉ ôm vừa chữ, không tràn ngang */
-  padding: 6px 14px;       /* Độ rộng trong khung */
-  background-color: #e5e5e5; /* Màu nền xám nhạt của nút (đổi tuỳ ý) */
-  color: black;          /* Màu chữ */
-  text-decoration: none;   /* Bỏ gạch chân mặc định của link */
-  font-size: 14px;
-  border-radius: 12px;    /* Bo tròn kiểu viên thuốc (đổi thành 8px nếu muốn bo góc nhẹ) */
-  position: relative;
+    /* Bỏ thanh ngang xám, đưa nút nổi gọn ở góc trên bên trái */
+.top-actions {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  width: auto;
   z-index: 100;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background-color: #ececec;
+  color: black;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 999px;
   pointer-events: auto;
   transition: background-color 0.2s ease;
 }
+
 .btn-back:hover {
-  background-color: #d4d4d4; /* Đậm hơn xíu khi rê chuột vào */
+  background-color: #dcdcdc;
 }
     /* Thiết lập font mặc định và ẩn con trỏ chuột mặc định trên máy tính */
     * {
