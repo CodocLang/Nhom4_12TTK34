@@ -89,19 +89,9 @@
     /* ===== SECTION 1: NỀN TRẮNG ĐÈN STUDIO (CYCLORAMA) ===== */
     .studio-bg {
       /* Ánh sáng trắng studio tự nhiên, sáng dịu ở giữa-trái và chuyển xám nhẹ ở rìa */
-      background:
-        radial-gradient(ellipse 75% 70% at 46% 42%, #ffffff 0%, #f5f6f7 42%, #e6e8ea 76%, #d8dbde 100%);
+      background: RGB(255,255,255);
       position: relative;
       overflow: hidden;
-    }
-
-    /* Lớp ánh sáng mềm mô phỏng phông chụp studio thật */
-    .studio-bg::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:RGB(0,0,0)
-      pointer-events: none;
     }
     .hero-person-img {
   /* Tạo viền trắng ôm sát theo đường nét của người (kiểu sticker) */
@@ -260,7 +250,7 @@
   <img
     src="image/thuyhong.png"
     alt="Ảnh đại diện"
-    class="hero-person-img h-[85vh] w-auto object-contain select-none scale-125 origin-bottom">
+    class="hero-person-img h-[85vh] w-auto object-contain select-none scale-150 origin-bottom">
 </div>
     </div>
   </section>
